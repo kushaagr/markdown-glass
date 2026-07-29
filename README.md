@@ -7,6 +7,8 @@
 
 MarkdownGlass is a fast, lightweight Markdown editor with a minimalist frosted-glass look. Built using **Tauri v2** and **Rust**, it is designed to let you read and write Markdown files without extra clutter.
 
+![Poster](./poster.png)
+
 ---
 
 ## Features
