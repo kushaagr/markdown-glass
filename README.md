@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Tauri](https://img.shields.io/badge/Tauri-v2-24C8D8?logo=tauri&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-2021%2F2024-DEA584?logo=rust&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-2021-DEA584?logo=rust&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 
 MarkdownGlass is a fast, lightweight Markdown editor with a minimalist frosted-glass look. Built using **Tauri v2** and **Rust**, it is designed to let you read and write Markdown files without extra clutter.
