@@ -11,7 +11,7 @@ MarkdownGlass is a fast, lightweight Markdown editor with a minimalist frosted-g
 
 ## Features
 
-* **Sleek Glass Design:** A modern, frosted-glass user interface that stays out of your way.
+* **Sleek Glass Design:** A modern, transparent glass user interface that stays out of your way.
 * **Stealth Mode:** Pin the application on z-index, while it becomes mostly transparent, and all your clicks pass-through to the environment behind the application
 * **Invisibility Toggle:** Toggle instant window invisibility with a quick global hotkey (`Ctrl+Shift+H`).
 * **Always-on-Top Mode:** Keep your notes floating above other windows while research, coding, or reading.
