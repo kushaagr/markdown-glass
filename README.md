@@ -14,15 +14,21 @@ MarkdownGlass is a fast, lightweight Markdown editor with a minimalist frosted-g
 ## Features
 
 * **Sleek Glass Design:** A modern, transparent glass user interface that stays out of your way.
+* **Read-only as Default:** Opens file in "read-only" mode toggled on, so that any accidental edits are prevented.
 * **Stealth Mode:** Pin the application on z-index, while it becomes mostly transparent, and all your clicks pass-through to the environment behind the application
 * **Invisibility Toggle:** Toggle instant window invisibility with a quick global hotkey (`Ctrl+Shift+H`).
 * **Always-on-Top Mode:** Keep your notes floating above other windows while research, coding, or reading.
 * **Dark & Light Themes:** Toggle between dark and light modes according to your workflow.
 * **Fast & Lightweight:** Built with Rust for instant startup times and low memory footprint.
-* **Multi-Instance:** Open multiple files in separate windows at the same time without conflicts or global shortcut crashes.
 * **Terminal Friendly:** Launch `mdglass yourfile.md` directly from your terminal or the Windows `Win + R` run dialog.
 
 ---
+
+## Commandline
+```
+mdglass [filepath] [--stealth] [--size w h] [--width w] [--height h]
+```
+* `--stealth` opens the window with stealth mode on
 
 ## Keyboard Shortcuts
 
