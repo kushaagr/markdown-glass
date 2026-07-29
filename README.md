@@ -39,8 +39,8 @@ To run MarkdownGlass from source on your machine, ensure you have **Node.js** an
 
 ### 1. Clone the repository
 ```bash
-git clone [https://github.com/kushaagr/markdownglass.git](https://github.com/kushaagr/markdownglass.git)
-cd markdownglass
+git clone [https://github.com/kushaagr/markdown-glass.git](https://github.com/kushaagr/markdown-glass.git)
+cd markdown-glass
 ```
 
 ### 3. Run in development mode
