@@ -2,6 +2,7 @@ const { invoke, convertFileSrc } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const { getCurrentWindow } = window.__TAURI__.window;
 
+
 const appWindow = getCurrentWindow();
 
 // State
@@ -69,14 +70,83 @@ function resolveImagePath(src) {
 }
 
 
+function resolveLocalImagePath(relativeImgPath, currentFilePath) {
+  // Ignore HTTP/HTTPS, Data URIs, or already converted asset URLs
+  if (!relativeImgPath || /^(https?:\/\/|data:|asset:\/\/)/i.test(relativeImgPath)) {
+    return relativeImgPath;
+  }
+
+  // If the file is unsaved, return as-is
+  if (!currentFilePath) return relativeImgPath;
+
+  const cleanDoc = currentFilePath.replace(/\\/g, "/");
+  const cleanImg = relativeImgPath.replace(/\\/g, "/");
+
+  // If the image path is already absolute (e.g. C:/... or /Users/...)
+  if (/^[a-zA-Z]:/.test(cleanImg) || cleanImg.startsWith("/")) {
+    return convertFileSrc(cleanImg);
+  }
+
+  // Extract base directory of the markdown file
+  const docDir = cleanDoc.substring(0, cleanDoc.lastIndexOf("/"));
+  const rawCombined = `${docDir}/${cleanImg}`;
+
+  // Preserve Windows drive letters (e.g., C:)
+  let drivePrefix = "";
+  let pathWithoutDrive = rawCombined;
+  const driveMatch = rawCombined.match(/^([a-zA-Z]:)/);
+  if (driveMatch) {
+    drivePrefix = driveMatch[1];
+    pathWithoutDrive = rawCombined.substring(drivePrefix.length);
+  }
+
+  // Resolve '.' and '..' segments
+  const parts = pathWithoutDrive.split("/");
+  const stack = [];
+
+  for (const part of parts) {
+    if (part === "" || part === ".") continue;
+    if (part === "..") {
+      if (stack.length > 0) stack.pop();
+    } else {
+      stack.push(part);
+    }
+  }
+
+  const isPosixAbsolute = rawCombined.startsWith("/") && !drivePrefix;
+  const absolutePath = `${drivePrefix}${isPosixAbsolute ? "/" : "/"}${stack.join("/")}`;
+
+  return convertFileSrc(absolutePath);
+}
+
+
 // Custom Marked Renderer
-const renderer = new marked.Renderer();
-renderer.image = ({ href, title, text }) => {
-  const resolvedSrc = resolveImagePath(href);
-  const titleAttr = title ? `title="${title}"` : "";
-  return `<img src="${resolvedSrc}" alt="${text || ''}" ${titleAttr} style="max-width: 100%; border-radius: 6px; margin: 8px 0;" />`;
+// const renderer = new marked.Renderer();
+// renderer.image = ({ href, title, text }) => {
+//   const resolvedSrc = resolveImagePath(href);
+//   const titleAttr = title ? `title="${title}"` : "";
+//   return `<img src="${resolvedSrc}" alt="${text || ''}" ${titleAttr} style="max-width: 100%; border-radius: 6px; margin: 8px 0;" />`;
+// };
+// marked.use({ renderer });
+
+
+// Custom renderer override for image tokens
+const imageResolverExtension = {
+  renderer: {
+    image(token) {
+      // Handles both Marked v12+ token objects and legacy argument signatures
+      const href = typeof token === "object" ? token.href : arguments[0];
+      const title = typeof token === "object" ? token.title : arguments[1];
+      const text = typeof token === "object" ? token.text : arguments[2];
+
+      const resolvedSrc = resolveLocalImagePath(href, state.currentFilePath);
+
+      return `<img src="${resolvedSrc}" alt="${text || ''}" ${title ? `title="${title}"` : ''} />`;
+    }
+  }
 };
-marked.use({ renderer });
+
+marked.use(imageResolverExtension);
 
 // Show Custom Context Menu
 document.addEventListener("contextmenu", (e) => {
